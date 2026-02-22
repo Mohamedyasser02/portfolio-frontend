@@ -1,1 +1,38 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+    /* Colors - Professional White Theme */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-accent: #e9ecef;
+    --bg-muted: #f1f3f5;
+    
+    --color-primary: #1a1a1a;
+    --color-secondary: #4a4a4a;
+    --color-muted: #6c757d;
+    --color-accent: #2563eb;
+    --color-destructive: #dc2626;
+    
+    --border-color: #dee2e6;
+    --border-width: 2px;
+    
+    /* Fonts */
+    --font-retro: 'Press Start 2P', cursive;
+    --font-mono: 'VT323', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-mono);
+    background-color: var(--bg-primary);
+    color: var(--color-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}

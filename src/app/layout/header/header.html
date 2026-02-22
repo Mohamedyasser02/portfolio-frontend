@@ -1,0 +1,39 @@
+
+<!-- Scanline Effect Overlay -->
+<div class="scanline-overlay"></div>
+
+<!-- Navigation -->
+<nav class="nav">
+    <div class="nav-container">
+        <div class="nav-header">
+            <!-- Logo -->
+            <a routerLink="/home" class="logo" (click)="closeMobileMenu()">
+                <div class="logo-icon">
+                    &lt;/&gt;
+                </div>
+                <span class="logo-text">DEV.PORTFOLIO</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-btn"
+                (click)="toggleMobileMenu()"
+                [attr.aria-expanded]="isMenuOpen"
+                aria-label="Toggle navigation menu"
+            >
+                ☰
+            </button>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-menu" [class.active]="isMenuOpen">
+            <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link" (click)="closeMobileMenu()">HOME</a>
+            <a routerLink="/projects" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">PROJECTS</a>
+            <a routerLink="/skills" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">SKILLS</a>
+            <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">ABOUT</a>
+        </div>
+    </div>
+</nav>
+
+    
