@@ -1,0 +1,17 @@
+
+<div class="admin-login" id="adminLogin">
+            <div class="admin-login-box">
+                <h1 class="admin-login-title">&gt; ADMIN ACCESS</h1>
+                <form (ngSubmit)="login()" class="admin-login-form" id="loginForm" [formGroup]="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">ENTER USERNAME:</label>
+                        <input type="text" id="usernameInput" class="form-input" placeholder="admin" formControlName="username">
+                        <label class="form-label">ENTER PASSWORD:</label>
+                        <input type="password" id="passwordInput" class="form-input" placeholder="****" formControlName="password" >
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        PRESS START
+                    </button>
+                </form>
+            </div>
+        </div>
