@@ -1,0 +1,50 @@
+<main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="pixel-grid"></div>
+            <div class="container hero-content">
+                <div class="loading-text">
+                    &gt; LOADING PORTFOLIO...
+                </div>
+                
+                <h1 class="hero-title">
+                    PLAYER 1<br>
+                    ENTER NAME
+                </h1>
+                
+                <div class="hero-box">
+                    <p class="hero-description">
+                        Hi, I'm a Software Engineer specializing in<br>
+                        Full-Stack Development & Building Cool Stuff
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fa-solid fa-download"></i>
+                        <span>DOWNLOAD CV</span>
+                    </button>
+                    
+                    <button (click)="contactMe()" class="btn btn-secondary">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>CONTACT ME</span>
+                    </button>
+                </div>
+
+                <!-- Social Links -->
+            @if(contact){
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <fa-icon [icon]="faGithub" class="a-brands fa-github"></fa-icon>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <fa-icon [icon]="faLinkedin" class="a-brands fa-linkedin"></fa-icon>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Gmail">
+                        <fa-icon [icon]="faGoogle" class="a-brands fa-google"></fa-icon>
+                    </a>
+                </div>
+            }
+            </div>
+        </section>
