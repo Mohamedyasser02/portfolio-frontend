@@ -1,0 +1,184 @@
+/* ========================================
+   HANDLE PROJECTS - ADMIN SECTION
+   ======================================== */
+
+.admin-tab-content {
+    display: none;
+    padding: 2rem 1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.admin-tab-content.active {
+    display: block;
+}
+
+/* Section Header */
+.admin-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .admin-section-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.admin-section-title {
+    font-family: var(--font-retro);
+    font-size: 16px;
+    color: var(--color-primary);
+    line-height: 1.6;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--color-primary);
+    font-family: var(--font-retro);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: var(--bg-accent);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--bg-primary);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Items List */
+.admin-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-item {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.2s;
+}
+
+.admin-item:hover {
+    background-color: var(--bg-accent);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+    .admin-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.admin-item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+    .admin-item-content {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+}
+
+.admin-item-title {
+    font-family: var(--font-retro);
+    font-size: 12px;
+    color: var(--color-primary);
+    line-height: 1.6;
+}
+
+/* Status Badges */
+.admin-status {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: var(--border-width) solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.admin-status.published {
+    background-color: #22c55e;
+    color: #ffffff;
+    border-color: #16a34a;
+}
+
+.admin-status.draft {
+    background-color: var(--color-muted);
+    color: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+/* Action Buttons */
+.admin-item-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.admin-action-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.admin-action-btn:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.admin-action-btn.delete {
+    background-color: var(--color-destructive);
+    color: #ffffff;
+    border-color: #b91c1c;
+}
+
+.admin-action-btn.delete:hover {
+    background-color: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px 0px rgba(220, 38, 38, 0.3);
+}

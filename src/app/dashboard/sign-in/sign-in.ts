@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { LoginService } from '../../../core/services/login.service';
 
@@ -8,7 +8,12 @@ import { LoginService } from '../../../core/services/login.service';
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
 })
-export class SignIn {
+export class SignIn implements OnInit {
+  ngOnInit(): void {
+    document.documentElement.setAttribute('data-theme', 'light');
+
+  }
+
 
   constructor(private loginService: LoginService) {}
   loginForm = new FormGroup({

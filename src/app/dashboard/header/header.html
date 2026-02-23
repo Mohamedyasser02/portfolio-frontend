@@ -1,0 +1,36 @@
+<!-- Scanline Effect Overlay -->
+<div class="scanline-overlay"></div>
+
+<!-- Dashboard Navigation -->
+<nav class="nav">
+    <div class="nav-container">
+        <div class="nav-header">
+            <!-- Logo -->
+            <div class="logo">
+            
+                <span class="logo-text">ADMIN.PANEL</span>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="mobile-menu-btn"
+                (click)="toggleMobileMenu()"
+                [attr.aria-expanded]="isMenuOpen"
+                aria-label="Toggle navigation menu"
+            >
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Desktop Navigation / Tabs -->
+        <div  class="nav-menu" [class.active]="isMenuOpen">
+            <button routerLink="handle-projects" class="nav-link active" (click)="closeMobileMenu()">PROJECTS</button>
+            <button class="nav-link" (click)="closeMobileMenu()">SKILLS</button>
+            <button class="nav-link" (click)="closeMobileMenu()">ABOUT</button>
+            <button class="nav-link" (click)="closeMobileMenu()">CONTACT</button>
+
+        </div>
+    </div>
+</nav>

@@ -5,6 +5,8 @@ import { Projects } from './layout/projects/projects';
 import { Skills } from './layout/skills/skills';
 import { About } from './layout/about/about';
 import { Dashboard } from './dashboard/dashboard';
+import { SignIn } from './dashboard/sign-in/sign-in';
+import { HandleProjects } from './dashboard/handle-projects/handle-projects';
 
 export const routes: Routes = [
     {path:'',component:Layout,children:[
@@ -15,9 +17,9 @@ export const routes: Routes = [
         {path:'about',component:About}
         
     ]},
-
+    {path:'sign-in',component:SignIn},
     {path:'dashboard',component:Dashboard ,children:[
-        
+    {path:'handle-projects',component:HandleProjects}
     ]}
 
 
