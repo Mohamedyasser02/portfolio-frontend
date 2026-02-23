@@ -24,6 +24,17 @@
             >
                 ☰
             </button>
+
+            <!-- Theme Toggle Button -->
+            <button
+                type="button"
+                class="theme-toggle"
+                (click)="toggleDarkMode()"
+                [attr.aria-pressed]="darkMode"
+                aria-label="Toggle dark mode"
+            >
+                {{ darkMode ? '☀️' : '🌙' }}
+            </button>
         </div>
 
         <!-- Desktop Navigation -->

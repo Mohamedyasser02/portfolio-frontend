@@ -36,3 +36,58 @@ body {
     min-height: 100vh;
     position: relative;
 }
+
+/* Dark mode variables - toggled by adding `.dark` on <html> or via user preference */
+/* If the user hasn't selected a theme, follow OS preference */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #0b0b0d;
+        --bg-secondary: #0f1724;
+        --bg-accent: #111827;
+        --bg-muted: #0b1220;
+
+        --color-primary: #e6eef8;
+        --color-secondary: #cbd5e1;
+        --color-muted: #94a3b8;
+        --color-accent: #60a5fa;
+        --color-destructive: #f87171;
+
+        --border-color: #1f2937;
+    }
+}
+
+/* Explicit user theme via attribute overrides OS preference */
+html[data-theme="dark"] {
+    --bg-primary: #0b0b0d;
+    --bg-secondary: #0f1724;
+    --bg-accent: #111827;
+    --bg-muted: #0b1220;
+
+    --color-primary: #e6eef8;
+    --color-secondary: #cbd5e1;
+    --color-muted: #94a3b8;
+    --color-accent: #60a5fa;
+    --color-destructive: #f87171;
+
+    --border-color: #1f2937;
+}
+
+html[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-accent: #e9ecef;
+    --bg-muted: #f1f3f5;
+
+    --color-primary: #1a1a1a;
+    --color-secondary: #4a4a4a;
+    --color-muted: #6c757d;
+    --color-accent: #2563eb;
+    --color-destructive: #dc2626;
+
+    --border-color: #dee2e6;
+}
+
+/* Smooth theme transitions */
+:root, html[data-theme="dark"], html[data-theme="light"] {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
