@@ -1,0 +1,223 @@
+.container-small {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-content {
+    padding: 4rem 1rem;
+    min-height: calc(100vh - 300px);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.page-title {
+    font-family: var(--font-retro);
+    font-size: 32px;
+    line-height: 1.6;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.page-description {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--color-secondary);
+}
+
+.bio-card {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 2rem;
+    margin-bottom: 3rem;
+}
+
+.bio-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.bio-avatar {
+    width: 64px;
+    height: 64px;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--color-primary);
+    color: var(--bg-primary);
+    font-family: var(--font-retro);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bio-name {
+    font-family: var(--font-retro);
+    font-size: 16px;
+    color: var(--color-primary);
+}
+
+.bio-location {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.bio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bio-text {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--color-primary);
+}
+
+.timeline-section {
+    margin-bottom: 4rem;
+}
+
+.timeline-title {
+    font-family: var(--font-retro);
+    font-size: 24px;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-item {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    transition: all 0.2s;
+}
+
+.timeline-item:hover {
+    background-color: var(--bg-accent);
+}
+
+.timeline-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .timeline-badge {
+        width: 192px;
+        margin-bottom: 0;
+    }
+}
+
+.timeline-icon {
+    padding: 0.5rem;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--color-primary);
+    color: var(--bg-primary);
+    font-size: 20px;
+}
+
+.timeline-year {
+    font-family: var(--font-retro);
+    font-size: 14px;
+    color: var(--color-primary);
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-job {
+    font-family: var(--font-retro);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-company {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+    .timeline-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+}
+
+.fun-facts {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-accent);
+    padding: 2rem;
+}
+
+.fun-facts-title {
+    font-family: var(--font-retro);
+    font-size: 20px;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.fun-facts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .fun-facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.fun-fact-card {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.fun-fact-emoji {
+    font-size: 36px;
+}
+
+.fun-fact-text {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-primary);
+}
