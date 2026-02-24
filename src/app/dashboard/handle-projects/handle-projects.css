@@ -121,27 +121,6 @@
     line-height: 1.6;
 }
 
-/* Status Badges */
-.admin-status {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border: var(--border-width) solid var(--border-color);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-}
-
-.admin-status.published {
-    background-color: #22c55e;
-    color: #ffffff;
-    border-color: #16a34a;
-}
-
-.admin-status.draft {
-    background-color: var(--color-muted);
-    color: var(--bg-primary);
-    border-color: var(--border-color);
-}
 
 /* Action Buttons */
 .admin-item-actions {

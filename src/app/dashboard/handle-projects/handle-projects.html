@@ -1,62 +1,19 @@
 <div class="admin-tab-content active" id="projectsTab">
-                    <div class="admin-section-header">
-                        <h2 class="admin-section-title">MANAGE PROJECTS</h2>
-                        <button class="btn btn-primary">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>ADD NEW</span>
-                        </button>
-                    </div>
+    <div class="admin-section-header">
+        <h2 class="admin-section-title">MANAGE PROJECTS</h2>
+        <button class="btn btn-primary" (click)="toggleAddProject()">
+            <i class="fa-solid fa-plus"></i>
+            <span>ADD NEW</span>
+        </button>
+    </div>
 
-                    <div class="admin-items">
-                        <div class="admin-item">
-                            <div class="admin-item-content">
-                                <h3 class="admin-item-title">E-COMMERCE PLATFORM</h3>
-                            </div>
-                            <div class="admin-item-actions">
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                                <button class="admin-action-btn delete">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
+    @if(showAddProject()) {
+        <app-add-project (projectAdded)="onProjectAdded($event)" (close)="toggleAddProject()" ></app-add-project>
+    }
 
-                        <div class="admin-item">
-                            <div class="admin-item-content">
-                                <h3 class="admin-item-title">TASK MANAGER APP</h3>
-                            </div>
-                            <div class="admin-item-actions">
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                                <button class="admin-action-btn delete">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="admin-item">
-                            <div class="admin-item-content">
-                                <h3 class="admin-item-title">CODE SNIPPET MANAGER</h3>
-                            </div>
-                            <div class="admin-item-actions">
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button class="admin-action-btn">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                                <button class="admin-action-btn delete">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="admin-items">
+        @for(project of projects() ; track project){
+            <app-project [project]="project" (delete)="onProjectDeleted($event)"></app-project>
+        }
+    </div>
+</div>
