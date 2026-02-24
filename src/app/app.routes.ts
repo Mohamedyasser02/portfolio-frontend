@@ -19,6 +19,7 @@ export const routes: Routes = [
     ]},
     {path:'sign-in',component:SignIn},
     {path:'dashboard',component:Dashboard ,children:[
+    {path:'',redirectTo:'handle-projects',pathMatch:'full'},
     {path:'handle-projects',component:HandleProjects}
     ]}
 

@@ -11,9 +11,59 @@
         <app-add-project (projectAdded)="onProjectAdded($event)" (close)="toggleAddProject()" ></app-add-project>
     }
 
+    @if(selectedProject()) {
+        <div class="project-modal-overlay" (click)="closeProjectView()"></div>
+        <div class="project-modal" role="dialog" aria-modal="true" aria-label="Project details">
+            <div class="project-modal-header">
+                <h3 class="project-modal-title">PROJECT DETAILS</h3>
+                <button class="project-modal-close" type="button" (click)="closeProjectView()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="project-modal-body">
+                <div class="project-detail-row">
+                    <span class="project-detail-label">TITLE</span>
+                    <p class="project-detail-value">{{ selectedProject()?.title }}</p>
+                </div>
+
+                <div class="project-detail-row">
+                    <span class="project-detail-label">DESCRIPTION</span>
+                    <p class="project-detail-value">{{ selectedProject()?.description }}</p>
+                </div>
+
+                <div class="project-detail-row">
+                    <span class="project-detail-label">TECHNOLOGIES</span>
+                    <div class="project-tech-list">
+                        @for(tech of selectedProject()?.technologies ?? []; track tech) {
+                            <span class="project-tech-item">{{ tech }}</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="project-detail-row">
+                    <span class="project-detail-label">LINKS</span>
+                    <div class="project-links">
+                        @if(selectedProject()?.liveUrl) {
+                            <a class="project-link" [href]="selectedProject()?.liveUrl" target="_blank" rel="noopener noreferrer">Live</a>
+                        }
+                        @if(selectedProject()?.githubUrl) {
+                            <a class="project-link" [href]="selectedProject()?.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="project-detail-row">
+                    <span class="project-detail-label">IMAGE</span>
+                    <a class="project-link" [href]="'http://localhost:3000/uploads/' +selectedProject()?.imageUrl" target="_blank" rel="noopener noreferrer">Open Image</a>
+                </div>
+            </div>
+        </div>
+    }
+
     <div class="admin-items">
         @for(project of projects() ; track project){
-            <app-project [project]="project" (delete)="onProjectDeleted($event)"></app-project>
+            <app-project [project]="project" (delete)="onProjectDeleted($event)" (view)="onProjectView($event)" (edit)="onProjectEdit($event)"></app-project>
         }
     </div>
 </div>

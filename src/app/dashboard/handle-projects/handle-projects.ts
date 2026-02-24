@@ -12,6 +12,7 @@ import { ProjectService } from '../../../core/services/project.service';
 export class HandleProjects implements OnInit {
   projects = signal<IProject[]>([]);
   showAddProject = signal(false);
+  selectedProject = signal<IProject | null>(null);
 
   constructor(private projectService: ProjectService) {}
 
@@ -31,5 +32,16 @@ export class HandleProjects implements OnInit {
   }
   onProjectDeleted(_id:string): void {
     this.projects.update(projects => projects.filter(project => project._id !== _id));
+  }
+  onProjectEdit(updatedProject: IProject): void {
+    this.projects.update(projects => projects.map(project => project._id === updatedProject._id ? updatedProject : project));
+  }
+
+  onProjectView(project: IProject): void {
+    this.selectedProject.set(project);
+  }
+
+  closeProjectView(): void {
+    this.selectedProject.set(null);
   }
 }

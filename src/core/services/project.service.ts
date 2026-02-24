@@ -31,4 +31,13 @@ export class ProjectService {
       }
     });
   }
+
+  updateProject(projectId: string, project: FormData) {
+    const token = localStorage.getItem('authToken');
+    return this.http.put(`${this.adminProjectUrl}/${projectId}`, project, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 }
