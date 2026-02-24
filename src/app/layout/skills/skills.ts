@@ -7,5 +7,4 @@ import { Component } from '@angular/core';
   styleUrl: './skills.css',
 })
 export class Skills {
-
 }

@@ -1,0 +1,25 @@
+<div class="admin-tab-content active" id="skillsTab">
+    <div class="admin-section-header">
+        <h2 class="admin-section-title">MANAGE SKILLS</h2>
+    </div>
+
+    <div class="add-skill-panel">
+        <div class="add-skill-inputs">
+            <form (submit)="addSkill()" [formGroup]="form">
+                <input type="text" class="form-input" placeholder="Enter new skill (e.g. Docker)" formControlName="skill">
+                <button class="btn btn-primary" type="submit">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>ADD SKILL</span>
+                </button>
+            </form>
+        
+        </div>
+    </div>
+
+    <div class="skills-grid">
+        @for(skill of skills(); track skill) {
+        <app-skill [skill]="skill" (delete)="onDeleteSkill($event)"></app-skill>
+        }
+    </div>
+
+</div>
