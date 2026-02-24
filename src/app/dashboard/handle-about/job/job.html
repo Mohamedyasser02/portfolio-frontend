@@ -1,0 +1,96 @@
+        <div class="job-card">
+                <div class="job-card-header">
+                    <div class="job-info">
+                        <h3 class="job-title">{{ job.title }}</h3>
+                        <p class="job-company">{{ job.company }}</p>
+                    </div>
+                    <div class="job-actions">
+                        <button class="btn-icon" title="Edit" (click)="openEditModal()">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                        <button class="btn-icon delete" title="Delete" (click)="deleteJob()">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="job-card-body">
+                    <div class="job-meta">
+                        <span class="job-date">
+                            <i class="fa-solid fa-calendar"></i>
+                            {{ job.startDate | date:'dd MMM yyyy'}} - {{ job.endDate ? (job.endDate | date:'dd MMM yyyy') : 'Present' }}
+                        </span>
+                        <span class="job-location">
+                            <i class="fa-solid fa-map-pin"></i>
+                            {{job.typeOfWork}} - {{ job.location }}
+                        </span>
+                    </div>
+
+                    <p class="job-description">{{ job.description }}</p>
+
+                </div>
+            </div>
+
+            @if(showEditModal()) {
+                <div class="job-modal-overlay" (click)="closeEditModal()"></div>
+                <div class="job-modal" role="dialog" aria-modal="true" aria-label="Edit job">
+                    <div class="job-modal-header">
+                        <h3 class="job-modal-title">EDIT JOB</h3>
+                        <button class="job-modal-close" type="button" (click)="closeEditModal()">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="job-modal-body">
+                        <form [formGroup]="editForm">
+                            <div class="form-group">
+                                <label class="form-label">JOB TITLE</label>
+                                <input type="text" class="form-input" formControlName="title" placeholder="Enter job title">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">COMPANY</label>
+                                <input type="text" class="form-input" formControlName="company" placeholder="Enter company name">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">TYPE OF WORK</label>
+                                <input type="text" class="form-input" formControlName="typeOfWork" placeholder="e.g., Full-time, Contract">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">START DATE</label>
+                                    <input type="date" class="form-input" formControlName="startDate">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">END DATE</label>
+                                    <input type="date" class="form-input" formControlName="endDate" placeholder="Leave empty for current job">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">LOCATION</label>
+                                <input type="text" class="form-input" formControlName="location" placeholder="Enter location">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">DESCRIPTION</label>
+                                <textarea class="form-textarea" formControlName="description" placeholder="Describe your role and responsibilities..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" (click)="closeEditModal()">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>CANCEL</span>
+                                </button>
+                                <button type="button" class="btn btn-primary" (click)="saveJob()" [disabled]="editForm.invalid">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span>SAVE</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }

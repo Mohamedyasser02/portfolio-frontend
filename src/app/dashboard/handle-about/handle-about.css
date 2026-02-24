@@ -1,0 +1,261 @@
+/* ========================================
+   HANDLE ABOUT - ADMIN SECTION
+   ======================================== */
+
+.admin-tab-content {
+    display: none;
+    padding: 2rem 1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.admin-tab-content.active {
+    display: block;
+}
+
+.admin-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .admin-section-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.admin-section-title {
+    font-family: var(--font-retro);
+    font-size: 16px;
+    color: var(--color-primary);
+    line-height: 1.6;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--color-primary);
+    font-family: var(--font-retro);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: var(--bg-accent);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--bg-primary);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styles */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    font-family: var(--font-retro);
+    font-size: 10px;
+    color: var(--color-muted);
+    text-transform: uppercase;
+}
+
+.form-input,
+.form-textarea {
+    padding: 0.75rem;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    border-color: var(--color-accent);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.admin-save {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* ABOUT SECTIONS */
+.about-section {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.about-section:last-child {
+    border-bottom: none;
+}
+
+/* JOB ITEMS LIST */
+.admin-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.job-card {
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.2s;
+}
+
+.job-card:hover {
+    background-color: var(--bg-accent);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* JOB CARD HEADER */
+.job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .job-card-header {
+        align-items: center;
+    }
+}
+
+.job-info {
+    flex: 1;
+}
+
+.job-title {
+    font-family: var(--font-retro);
+    font-size: 12px;
+    color: var(--color-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.job-company {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-muted);
+    margin: 0.25rem 0 0 0;
+}
+
+/* JOB ACTIONS */
+.job-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon.delete {
+    background-color: var(--color-destructive);
+    color: #ffffff;
+    border-color: #991b1b;
+}
+
+.btn-icon.delete:hover {
+    background-color: #991b1b;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px 0px rgba(220, 38, 38, 0.3);
+}
+
+/* JOB CARD BODY */
+.job-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.job-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 11px;
+    color: var(--color-muted);
+}
+
+.job-date,
+.job-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.job-date i,
+.job-location i {
+    font-size: 12px;
+    color: var(--color-accent);
+}
+
+.job-description {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+/* SKILL TAGS */

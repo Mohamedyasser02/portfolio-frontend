@@ -1,0 +1,45 @@
+<div class="admin-tab-content active" id="aboutTab">
+    <!-- BIO SECTION -->
+    <div class="about-section">
+        <div class="admin-section-header">
+            <h2 class="admin-section-title">EDIT BIO</h2>
+        </div>
+
+        <div class="admin-form">
+
+            <div class="form-group">
+                <label class="form-label">BIO</label>
+                <textarea class="form-textarea" placeholder="Tell us about yourself...">Full-stack developer with 5+ years of experience building web applications. Passionate about clean code, performance, and mentoring junior developers.</textarea>
+            </div>
+
+            <div class="admin-save">
+                <button class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>SAVE BIO</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOBS SECTION -->
+    <div class="about-section">
+        <div class="admin-section-header">
+            <h2 class="admin-section-title">MANAGE JOBS</h2>
+            <button class="btn btn-primary" (click)="toggleAddJobModal()">
+                <i class="fa-solid fa-plus"></i>
+                <span>ADD JOB</span>
+            </button>
+        </div>
+
+        @if(showAddJobModal()) {
+            <app-add-job (jobAdded)="onJobAdded($event)" (close)="toggleAddJobModal()"></app-add-job>
+        }
+
+        <div class="admin-items">
+
+            @for(job of jobs(); track job._id) {
+                <app-job [job]="job" (edit)="onJobEdit($event)" (delete)="onJobDelete($event)"></app-job>
+            }
+        </div>
+    </div>
+</div>

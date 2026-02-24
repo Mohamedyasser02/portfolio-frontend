@@ -8,6 +8,7 @@ import { Dashboard } from './dashboard/dashboard';
 import { SignIn } from './dashboard/sign-in/sign-in';
 import { HandleProjects } from './dashboard/handle-projects/handle-projects';
 import { HandleSkills } from './dashboard/handle-skills/handle-skills';
+import { HandleAbout } from './dashboard/handle-about/handle-about';
 
 export const routes: Routes = [
     {path:'',component:Layout,children:[
@@ -22,7 +23,8 @@ export const routes: Routes = [
     {path:'dashboard',component:Dashboard ,children:[
         {path:'',redirectTo:'handle-projects',pathMatch:'full'},
         {path:'handle-projects',component:HandleProjects},
-        {path:'handle-skills',component:HandleSkills}
+        {path:'handle-skills',component:HandleSkills},
+        {path:'handle-about', component:HandleAbout}
     ]}
 
 

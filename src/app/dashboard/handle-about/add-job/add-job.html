@@ -1,0 +1,61 @@
+<div class="job-modal-overlay" (click)="closeModal()"></div>
+<div class="job-modal" role="dialog" aria-modal="true" aria-label="Add new job">
+    <div class="job-modal-header">
+        <h3 class="job-modal-title">ADD NEW JOB</h3>
+        <button class="job-modal-close" type="button" (click)="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="job-modal-body">
+        <form [formGroup]="addJobForm">
+            <div class="form-group">
+                <label class="form-label">JOB TITLE</label>
+                <input type="text" class="form-input" formControlName="title" placeholder="Enter job title">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">COMPANY</label>
+                <input type="text" class="form-input" formControlName="company" placeholder="Enter company name">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">TYPE OF WORK</label>
+                <input type="text" class="form-input" formControlName="typeOfWork" placeholder="e.g., Full-time, Contract">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">START DATE</label>
+                    <input type="date" class="form-input" formControlName="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">END DATE</label>
+                    <input type="date" class="form-input" formControlName="endDate" placeholder="Leave empty for current job">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">LOCATION</label>
+                <input type="text" class="form-input" formControlName="location" placeholder="Enter location">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">DESCRIPTION</label>
+                <textarea class="form-textarea" formControlName="description" placeholder="Describe your role and responsibilities..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>CANCEL</span>
+                </button>
+                <button type="button" class="btn btn-primary" (click)="saveNewJob()" [disabled]="addJobForm.invalid">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>ADD JOB</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
