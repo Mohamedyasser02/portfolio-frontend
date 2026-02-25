@@ -6,18 +6,19 @@
         </div>
 
         <div class="admin-form">
-
-            <div class="form-group">
+            
+            <form class="form-group" [formGroup]="bioForm" (ngSubmit)="updateBio()">
                 <label class="form-label">BIO</label>
-                <textarea class="form-textarea" placeholder="Tell us about yourself...">Full-stack developer with 5+ years of experience building web applications. Passionate about clean code, performance, and mentoring junior developers.</textarea>
-            </div>
-
-            <div class="admin-save">
-                <button class="btn btn-primary">
+                <textarea class="form-textarea" placeholder="Tell us about yourself..." formControlName="bio"></textarea>
+                <div class="admin-save">
+                <button class="btn btn-primary" type="submit">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>SAVE BIO</span>
                 </button>
-            </div>
+                </div>
+            </form>
+
+            
         </div>
     </div>
 

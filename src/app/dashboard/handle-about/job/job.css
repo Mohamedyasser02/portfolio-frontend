@@ -42,7 +42,7 @@
 
 .job-company {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 20px;
     color: var(--color-muted);
     margin: 0.5rem 0 0 0;
 }
@@ -106,17 +106,18 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    font-size: 16px;
 }
 
 .job-date i,
 .job-location i {
-    font-size: 12px;
+    font-size: 18px;
     color: var(--color-accent);
 }
 
 .job-description {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.8;
     color: var(--color-primary);
     margin: 0;
