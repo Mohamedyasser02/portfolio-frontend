@@ -1,0 +1,236 @@
+.admin-tab-content {
+	display: block;
+	padding: 2rem 1rem;
+	max-width: 1280px;
+	margin: 0 auto;
+}
+
+.admin-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1.25rem;
+}
+
+.admin-section-title {
+	font-family: var(--font-retro);
+	font-size: 16px;
+	color: var(--color-primary);
+}
+
+.add-contact-panel {
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-secondary);
+	padding: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.add-contact-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+@media (max-width: 860px) {
+	.add-contact-form {
+		grid-template-columns: 1fr;
+	}
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.form-label {
+	font-family: var(--font-retro);
+	font-size: 10px;
+	color: var(--color-muted);
+}
+
+.form-input {
+	width: 100%;
+	padding: 0.75rem;
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-primary);
+	color: var(--color-primary);
+	font-family: var(--font-mono);
+	font-size: 16px;
+	outline: none;
+}
+
+.form-input:focus {
+	border-color: var(--color-accent);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.2rem;
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-accent);
+	color: var(--color-primary);
+	font-family: var(--font-retro);
+	font-size: 10px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.btn-primary {
+	background-color: var(--color-primary);
+	color: var(--bg-primary);
+}
+
+.contacts-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.contact-item {
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-secondary);
+	padding: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+@media (min-width: 768px) {
+	.contact-item {
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+	}
+}
+
+.contact-content {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.contact-name {
+	font-family: var(--font-retro);
+	font-size: 12px;
+	color: var(--color-primary);
+}
+
+.contact-link {
+	font-family: var(--font-mono);
+	font-size: 16px;
+	color: var(--color-accent);
+	text-decoration: none;
+	word-break: break-all;
+}
+
+.contact-link:hover {
+	text-decoration: underline;
+}
+
+.admin-item-actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.admin-action-btn {
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-primary);
+	color: var(--color-primary);
+	cursor: pointer;
+	font-size: 14px;
+	transition: all 0.2s;
+}
+
+.admin-action-btn:hover {
+	background-color: var(--color-accent);
+	color: #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.15);
+}
+
+.admin-action-btn.delete {
+	background-color: var(--color-destructive);
+	color: #ffffff;
+	border-color: #b91c1c;
+}
+
+.admin-action-btn.delete:hover {
+	background-color: #b91c1c;
+}
+
+.contact-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 1000;
+}
+
+.contact-modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(640px, calc(100vw - 2rem));
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-primary);
+	z-index: 1001;
+}
+
+.contact-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 1.25rem;
+	border-bottom: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-secondary);
+}
+
+.contact-modal-title {
+	font-family: var(--font-retro);
+	font-size: 14px;
+	color: var(--color-primary);
+}
+
+.contact-modal-close {
+	width: 38px;
+	height: 38px;
+	border: var(--border-width) solid var(--border-color);
+	background-color: var(--bg-primary);
+	color: var(--color-primary);
+	cursor: pointer;
+}
+
+.contact-modal-body {
+	padding: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.6rem;
+	margin-top: 0.5rem;
+}

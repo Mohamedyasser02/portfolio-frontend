@@ -1,0 +1,65 @@
+<div class="admin-tab-content active" id="contactTab">
+	<div class="admin-section-header">
+		<h2 class="admin-section-title">MANAGE CONTACT LINKS</h2>
+	</div>
+
+	<div class="add-contact-panel">
+		<form class="add-contact-form" [formGroup]="addForm" (ngSubmit)="addContact()">
+			<input type="text" class="form-input" placeholder="Contact name (e.g. GitHub)" formControlName="name">
+			<input type="text" class="form-input" placeholder="Link (e.g. https://github.com/username)" formControlName="link">
+			<button class="btn btn-primary" type="submit" [disabled]="addForm.invalid">
+				<i class="fa-solid fa-plus"></i>
+				<span>ADD CONTACT</span>
+			</button>
+		</form>
+	</div>
+
+	<div class="contacts-list">
+		@for(contact of contacts(); track contact._id) {
+			<article class="contact-item">
+				<div class="contact-content">
+					<h3 class="contact-name">{{ contact.name }}</h3>
+					<a class="contact-link" [href]="contact.link" target="_blank" rel="noopener noreferrer">{{ contact.link }}</a>
+				</div>
+
+				<div class="admin-item-actions">
+					<button class="admin-action-btn" type="button" (click)="openEditModal(contact)" aria-label="Edit contact">
+						<i class="fa-solid fa-pen"></i>
+					</button>
+					<button class="admin-action-btn delete" type="button" (click)="deleteContact(contact._id)" aria-label="Delete contact">
+						<i class="fa-solid fa-trash"></i>
+					</button>
+				</div>
+			</article>
+		}
+	</div>
+
+	@if(showEditModal()) {
+		<div class="contact-modal-overlay" (click)="closeEditModal()"></div>
+		<div class="contact-modal" role="dialog" aria-modal="true" aria-label="Edit contact">
+			<div class="contact-modal-header">
+				<h3 class="contact-modal-title">EDIT CONTACT</h3>
+				<button class="contact-modal-close" type="button" (click)="closeEditModal()">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+
+			<form class="contact-modal-body" [formGroup]="editForm" (ngSubmit)="saveEdit()">
+				<div class="form-group">
+					<label class="form-label">NAME</label>
+					<input type="text" class="form-input" formControlName="name">
+				</div>
+
+				<div class="form-group">
+					<label class="form-label">LINK</label>
+					<input type="text" class="form-input" formControlName="link">
+				</div>
+
+				<div class="form-actions">
+					<button class="btn" type="button" (click)="closeEditModal()">CANCEL</button>
+					<button class="btn btn-primary" type="submit" [disabled]="editForm.invalid">SAVE</button>
+				</div>
+			</form>
+		</div>
+	}
+</div>
