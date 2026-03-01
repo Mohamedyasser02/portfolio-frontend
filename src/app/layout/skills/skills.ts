@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
+import { ISkill } from '../../../core/Model/skill';
+import { SkillService } from '../../../core/services/skill.service';
 
 @Component({
   selector: 'app-skills',
@@ -6,5 +8,12 @@ import { Component } from '@angular/core';
   templateUrl: './skills.html',
   styleUrl: './skills.css',
 })
-export class Skills {
+export class Skills implements OnInit {
+  skills = signal<ISkill[]>([]);
+  constructor(private skillService: SkillService) {}
+  ngOnInit(): void {
+    this.skillService.getSkills().subscribe((res) => {
+      this.skills.set(res as ISkill[]);
+    });
+  }
 }

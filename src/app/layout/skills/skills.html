@@ -7,38 +7,13 @@
             </div>
 
             <div class="skills-grid">
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">HTML</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">CSS</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">JAVASCRIPT</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">TYPESCRIPT</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">ANGULAR</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">NODE.JS</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">EXPRESS</h2>
-                </article>
-                <article class="skill-card">
-                    <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
-                    <h2 class="skill-card-title">MONGODB</h2>
-                </article>
+                @for(skill of skills() ; track skill){
+                    <article class="skill-card">
+                        <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
+                        <h2 class="skill-card-title">{{ skill.skill}}</h2>
+                    </article>
+                }
+               
             </div>
         </div>
     </section>

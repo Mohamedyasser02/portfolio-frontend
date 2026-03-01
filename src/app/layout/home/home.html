@@ -21,7 +21,7 @@
 
                 <!-- Action Buttons -->
                 <div class="hero-buttons">
-                    <button class="btn btn-primary">
+                    <button class="btn btn-primary" (click)="downloadCV()">
                         <i class="fa-solid fa-download"></i>
                         <span>DOWNLOAD CV</span>
                     </button>
@@ -35,15 +35,15 @@
                 <!-- Social Links -->
             @if(contact){
                 <div class="social-links">
-                    <a href="#" class="social-link" aria-label="GitHub">
+                    <button  class="social-link" aria-label="GitHub" (click)="gitHub()" >
                         <fa-icon [icon]="faGithub" class="a-brands fa-github"></fa-icon>
-                    </a>
-                    <a href="#" class="social-link" aria-label="LinkedIn">
+                    </button>
+                    <button (click)="linkedIn()" class="social-link" aria-label="LinkedIn">
                         <fa-icon [icon]="faLinkedin" class="a-brands fa-linkedin"></fa-icon>
-                    </a>
-                    <a href="#" class="social-link" aria-label="Gmail">
+                    </button>
+                    <button (click)="google()" class="social-link" aria-label="Gmail">
                         <fa-icon [icon]="faGoogle" class="a-brands fa-google"></fa-icon>
-                    </a>
+                    </button>
                 </div>
             }
             </div>

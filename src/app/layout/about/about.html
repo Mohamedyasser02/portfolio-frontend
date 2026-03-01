@@ -23,18 +23,7 @@
 
                     <div class="bio-content">
                         <p class="bio-text">
-                            Hey there! I'm a passionate software engineer who loves turning ideas into reality through code. 
-                            With over 5 years of experience in the field, I specialize in building modern web applications 
-                            that are both beautiful and functional.
-                        </p>
-                        <p class="bio-text">
-                            When I'm not coding, you can find me exploring new technologies, contributing to open source, 
-                            or playing retro video games (hence the portfolio theme!). I believe in writing clean code, 
-                            following best practices, and always learning something new.
-                        </p>
-                        <p class="bio-text">
-                            I'm always excited to work on challenging projects and collaborate with talented people. 
-                            Let's build something awesome together!
+                            {{aboutBio()}}
                         </p>
                     </div>
                 </div>
@@ -42,67 +31,32 @@
                 <!-- Timeline -->
                 <div class="timeline-section">
                     <h2 class="timeline-title">&gt; QUEST LOG</h2>
-                    
-                    <div class="timeline">
-                        <!-- Timeline Item 1 -->
-                        <div class="timeline-item">
-                            <div class="timeline-badge">
-                                <div class="timeline-icon">
-                                    <i class="fa-solid fa-briefcase"></i>
+                    <div class="jobs-list">
+                        @for(job of jobs(); track job._id) {
+                            <article class="job-card">
+                                <div class="job-card-header">
+                                    <div class="job-info">
+                                        <h3 class="job-title">{{ job.title }}</h3>
+                                        <p class="job-company">{{ job.company }}</p>
+                                    </div>
                                 </div>
-                                <span class="timeline-year">2026</span>
-                            </div>
-                            <div class="timeline-content">
-                                <h3 class="timeline-job">Senior Software Engineer</h3>
-                                <p class="timeline-company">Tech Corp</p>
-                                <p class="timeline-desc">Leading development of cloud-native applications</p>
-                            </div>
-                        </div>
 
-                        <!-- Timeline Item 2 -->
-                        <div class="timeline-item">
-                            <div class="timeline-badge">
-                                <div class="timeline-icon">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                </div>
-                                <span class="timeline-year">2024</span>
-                            </div>
-                            <div class="timeline-content">
-                                <h3 class="timeline-job">Full Stack Developer</h3>
-                                <p class="timeline-company">StartUp Inc</p>
-                                <p class="timeline-desc">Built scalable web applications from scratch</p>
-                            </div>
-                        </div>
+                                <div class="job-card-body">
+                                    <div class="job-meta">
+                                        <span class="job-date">
+                                            <i class="fa-solid fa-calendar"></i>
+                                            {{ job.startDate | date:"dd MMM yyyy"}} - {{ job.endDate ? (job.endDate | date:"dd MMM yyyy") : 'Present' }}
+                                        </span>
+                                        <span class="job-location">
+                                            <i class="fa-solid fa-map-pin"></i>
+                                            {{ job.typeOfWork }} - {{ job.location }}
+                                        </span>
+                                    </div>
 
-                        <!-- Timeline Item 3 -->
-                        <div class="timeline-item">
-                            <div class="timeline-badge">
-                                <div class="timeline-icon">
-                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <p class="job-description">{{ job.description }}</p>
                                 </div>
-                                <span class="timeline-year">2021</span>
-                            </div>
-                            <div class="timeline-content">
-                                <h3 class="timeline-job">B.S. Computer Science</h3>
-                                <p class="timeline-company">University Name</p>
-                                <p class="timeline-desc">Focus on Software Engineering and AI</p>
-                            </div>
-                        </div>
-
-                        <!-- Timeline Item 4 -->
-                        <div class="timeline-item">
-                            <div class="timeline-badge">
-                                <div class="timeline-icon">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                </div>
-                                <span class="timeline-year">2019</span>
-                            </div>
-                            <div class="timeline-content">
-                                <h3 class="timeline-job">Junior Developer</h3>
-                                <p class="timeline-company">Digital Agency</p>
-                                <p class="timeline-desc">Started career building websites and learning</p>
-                            </div>
-                        </div>
+                            </article>
+                        }
                     </div>
                 </div>
             </div>

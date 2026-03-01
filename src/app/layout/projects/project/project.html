@@ -10,14 +10,18 @@
                             </p>
                             
                             <div class="project-buttons">
-                                <a href="{{ project.liveUrl }}" class="project-btn">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    LIVE
-                                </a>
-                                <a href="{{ project.githubUrl }}" class="project-btn">
-                                    <i class="fa-brands fa-github"></i>
-                                    CODE
-                                </a>
+                                @if(project.liveUrl){
+                                    <a href="{{ project.liveUrl }}" class="project-btn">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        LIVE
+                                    </a>
+                                }
+                                @if(project.gitHubUrl){
+                                    <a href="{{ project.gitHubUrl }}" class="project-btn">
+                                        <i class="fa-brands fa-github"></i>
+                                        CODE
+                                    </a>
+                                }
                             </div>
                             
                             <div class="project-tech">

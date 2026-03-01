@@ -3,7 +3,7 @@ export interface IProject{
     title:string;
     description:string;
     imageUrl:string;
-    githubUrl:string;
+    gitHubUrl:string;
     liveUrl:string;
     technologies:string[];
 }

@@ -12,7 +12,7 @@ export class ContactService {
     constructor(private http: HttpClient) {}
 
     getContacts() {
-        return this.http.get(this.contactUrl);
+        return this.http.get<IContact[]>(this.contactUrl);
     }
 
     addContact(contact: Omit<IContact, '_id'>) {

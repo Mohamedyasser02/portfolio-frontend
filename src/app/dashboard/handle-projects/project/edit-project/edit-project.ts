@@ -35,7 +35,7 @@ export class EditProject implements OnChanges {
         description: this.project.description,
         technologies: this.project.technologies?.join(', ') ?? '',
         link: this.project.liveUrl,
-        github: this.project.githubUrl,
+        github: this.project.gitHubUrl,
       });
       this.projectForm.get('img')?.setValue(null);
       this.submitted = false;
